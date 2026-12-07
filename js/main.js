@@ -99,26 +99,38 @@ tourList.innerHTML = items.map(cardHTML).join("");
 const savedCount = document.querySelector("#savedCount");
 let savedItems = 0;
 
+
 // Use one listener for all Save buttons
 tourList.addEventListener("click", function (event) {
+
+    // Find the Save button that was clicked
     const button = event.target.closest(".save-btn");
 
+    // Stop if the click was not on a Save button
     if (!button) {
         return;
     }
 
+    // Toggle the saved class on the button
     button.classList.toggle("is-saved");
+
+    // Check if the button is currently saved
     const isSaved = button.classList.contains("is-saved");
 
+    // If saved, change the button and increase the counter
     if (isSaved) {
         button.textContent = "Saved";
         button.setAttribute("aria-pressed", "true");
         savedItems = savedItems + 1;
-    } else {
+    }
+
+    // If not saved, change it back and decrease the counter
+    else {
         button.textContent = "Save";
         button.setAttribute("aria-pressed", "false");
         savedItems = savedItems - 1;
     }
 
+    // Update the saved count on the page
     savedCount.textContent = savedItems;
 });
