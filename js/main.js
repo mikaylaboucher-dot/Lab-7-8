@@ -19,3 +19,106 @@
 // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
 //   #savedCount always shows how many items are saved.
 
+
+// AI was used to help organize code based on the Week 10 and Week 11 class material.
+
+// Change the page heading
+const pageTitle = document.querySelector("#pageTitle");
+pageTitle.textContent = "Campus Cafe Menu";
+
+// Hide and show the welcome note
+const noteBtn = document.querySelector("#noteBtn");
+const note = document.querySelector("#note");
+
+noteBtn.addEventListener("click", function () {
+    note.classList.toggle("d-none");
+    const isHidden = note.classList.contains("d-none");
+
+    if (isHidden) {
+        noteBtn.textContent = "Show note";
+        noteBtn.setAttribute("aria-expanded", "false");
+    } else {
+        noteBtn.textContent = "Hide note";
+        noteBtn.setAttribute("aria-expanded", "true");
+    }
+});
+
+// Change between light mode and dark mode
+const themeBtn = document.querySelector("#themeBtn");
+const html = document.querySelector("html");
+
+themeBtn.addEventListener("click", function () {
+    const currentTheme = html.getAttribute("data-bs-theme");
+
+    if (currentTheme === "dark") {
+        html.setAttribute("data-bs-theme", "light");
+        themeBtn.textContent = "Dark mode";
+        themeBtn.setAttribute("aria-pressed", "false");
+    } else {
+        html.setAttribute("data-bs-theme", "dark");
+        themeBtn.textContent = "Light mode";
+        themeBtn.setAttribute("aria-pressed", "true");
+    }
+});
+
+// Return a label based on the price
+function priceLabel(price) {
+    if (price === 0) {
+        return "Free";
+    } else if (price < 5) {
+        return "Under $5";
+    } else {
+        return "$" + price;
+    }
+}
+
+// Create the HTML for one cafe card
+function cardHTML(item) {
+    return `
+        <div class="col-12 md:col-6 lg:col-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="card-title">${item.title}</h2>
+                    <p class="card-text">${item.category}</p>
+                    <p class="card-text">${priceLabel(item.price)}</p>
+                    <button class="btn-solid theme-primary save-btn"
+                        data-id="${item.id}" aria-pressed="false">
+                        Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Draw all cafe cards from the items array
+const tourList = document.querySelector("#tourList");
+tourList.innerHTML = items.map(cardHTML).join("");
+
+// Keep track of saved items
+const savedCount = document.querySelector("#savedCount");
+let savedItems = 0;
+
+// Use one listener for all Save buttons
+tourList.addEventListener("click", function (event) {
+    const button = event.target.closest(".save-btn");
+
+    if (!button) {
+        return;
+    }
+
+    button.classList.toggle("is-saved");
+    const isSaved = button.classList.contains("is-saved");
+
+    if (isSaved) {
+        button.textContent = "Saved";
+        button.setAttribute("aria-pressed", "true");
+        savedItems = savedItems + 1;
+    } else {
+        button.textContent = "Save";
+        button.setAttribute("aria-pressed", "false");
+        savedItems = savedItems - 1;
+    }
+
+    savedCount.textContent = savedItems;
+});
